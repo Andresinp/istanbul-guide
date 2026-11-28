@@ -181,10 +181,13 @@
     var counts = {};
     state.all.forEach(function (p) { [p.cat].concat(p.also || []).forEach(function (c) { counts[c] = (counts[c] || 0) + 1; }); });
     var cats = Object.keys(state.cats).filter(function (k) { return counts[k]; });
-    $('#fcats').innerHTML = cats.map(function (k) {
+    var allOn = !Object.keys(state.off).some(function (k) { return state.off[k]; });
+    // "All" first: while it is on, tapping a type shows only that type; tapping more adds them
+    $('#fcats').innerHTML = '<button type="button" data-allcats class="all' + (allOn ? ' on' : '') + '">All</button>' + cats.map(function (k) {
       var c = state.cats[k];
-      return '<button type="button" data-cat="' + k + '" class="' + (state.off[k] ? '' : 'on') + '" style="--c:' + c.col + '">' + c.e + ' ' + esc(c.short) + '</button>';
+      return '<button type="button" data-cat="' + k + '" class="' + (!allOn && !state.off[k] ? 'on' : '') + '" style="--c:' + c.col + '">' + c.e + ' ' + esc(c.short) + '</button>';
     }).join('');
+    $('#filters [data-reset]').hidden = allOn && state.who === 'all' && !state.zone;
     $('#fwhobox').hidden = state.who_list.length < 2;   // one person's list: nothing to filter
     $('#fwho').innerHTML = ['all'].concat(state.who_list).map(function (w) {
       return '<button type="button" data-who="' + w + '" class="' + (state.who === w ? 'on' : '') + '">' + (w === 'all' ? 'Everyone' : w) + '</button>';
@@ -192,7 +195,12 @@
   }
   $('#filters').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.cat) state.off[b.dataset.cat] = !state.off[b.dataset.cat];
+    if (b.dataset.cat) {
+      var keys = Object.keys(state.cats), k = b.dataset.cat;
+      if (!keys.some(function (x) { return state.off[x]; })) keys.forEach(function (x) { state.off[x] = x !== k; });   // from All: only this type
+      else { state.off[k] = !state.off[k]; if (keys.every(function (x) { return state.off[x]; })) state.off = {}; }   // none left: back to All
+    }
+    else if (b.dataset.allcats != null) state.off = {};
     else if (b.dataset.who) state.who = b.dataset.who;
     else if (b.dataset.reset != null) { state.off = {}; state.who = 'all'; state.zone = null; }
     else if (b.dataset.close != null) { $('#filters').hidden = true; return; }
@@ -227,7 +235,7 @@
   });
 
   // ------------------------------------------------------------------ boot
-  fetch('data.json?v=3cfce615').then(function (r) { return r.json(); }).then(function (d) {
+  fetch('data.json?v=ea58947a').then(function (r) { return r.json(); }).then(function (d) {
     state.cats = GC.cats = d.cats; state.all = d.places; d.places.forEach(function (p) { GC.byN[p.n] = p; }); state.who_list = GC.who = d.who || [];
     state.all.forEach(function (p) { state.markers[p.n] = new maplibregl.Marker({ element: pinEl(p), anchor: 'center' }).setLngLat([p.lon, p.lat]).addTo(map); });
     urlFilters();

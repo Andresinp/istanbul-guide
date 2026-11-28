@@ -103,7 +103,7 @@
       io.observe(el);
     }
 
-    // ---- filters (type + friend); "Near me" opens the full-screen page
+    // ---- filters (type + friend); "Map" (near.html) opens the full-screen page
     var bar = opt.filters && document.getElementById(id + '-f');
     var activeCats = {}, who = 'all';
     Object.keys(CAT).forEach(function (k) { activeCats[k] = true; });
@@ -133,7 +133,7 @@
     if (bar) {
       var cats = {}; pts.forEach(function (p) { cats[p.cat] = 1; (p.also || []).forEach(function (c) { cats[c] = 1; }); });
       var html = '<div class="frow"><span class="flbl">Show</span><button class="on" data-all="1">All</button>';
-      Object.keys(CAT).forEach(function (k) { if (cats[k]) html += '<button class="on" data-cat="' + k + '" style="--c:' + CAT[k].col + '">' + CAT[k].e + ' ' + CAT[k].short + '</button>'; });
+      Object.keys(CAT).forEach(function (k) { if (cats[k]) html += '<button data-cat="' + k + '" style="--c:' + CAT[k].col + '">' + CAT[k].e + ' ' + CAT[k].short + '</button>'; });
       var WHO = window.ATH_WHO || [];
       if (WHO.length > 1) html += '</div><div class="frow"><span class="flbl">From</span>';   // one person's list: no friend row
       (WHO.length > 1 ? ['all'].concat(WHO) : []).forEach(function (w) { html += '<button data-who="' + w + '" class="' + (w === 'all' ? 'on' : '') + '">' + (w === 'all' ? 'Everyone' : w) + '</button>'; });
@@ -141,10 +141,16 @@
       bar.innerHTML = html;
       bar.addEventListener('click', function (e) {
         var t = e.target.closest('button'); if (!t) return;
-        if (t.dataset.all) { var allOn = Object.keys(activeCats).every(function (k) { return activeCats[k]; });
-          Object.keys(activeCats).forEach(function (k) { activeCats[k] = !allOn; });
-          bar.querySelectorAll('[data-cat]').forEach(function (x) { x.classList.toggle('on', !allOn); }); t.classList.toggle('on', !allOn); }
-        else if (t.dataset.cat) { activeCats[t.dataset.cat] = !activeCats[t.dataset.cat]; t.classList.toggle('on'); }
+        var keys = Object.keys(activeCats), allOn = keys.every(function (k) { return activeCats[k]; });
+        // "All" is the default; from All a tap shows only that type, more taps add types, none left goes back to All
+        if (t.dataset.all) keys.forEach(function (k) { activeCats[k] = true; });
+        else if (t.dataset.cat) {
+          if (allOn) keys.forEach(function (k) { activeCats[k] = k === t.dataset.cat; });
+          else { activeCats[t.dataset.cat] = !activeCats[t.dataset.cat]; if (!keys.some(function (k) { return activeCats[k]; })) keys.forEach(function (k) { activeCats[k] = true; }); }
+        }
+        if (t.dataset.all || t.dataset.cat) { allOn = keys.every(function (k) { return activeCats[k]; });
+          bar.querySelector('[data-all]').classList.toggle('on', allOn);
+          bar.querySelectorAll('[data-cat]').forEach(function (x) { x.classList.toggle('on', !allOn && activeCats[x.dataset.cat]); }); }
         else if (t.dataset.who) { who = t.dataset.who; bar.querySelectorAll('[data-who]').forEach(function (x) { x.classList.toggle('on', x === t); }); }
         refresh();
       });

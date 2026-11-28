@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f5f2">
-<title>Near me · Istanbul</title>
+<title>Map · Istanbul</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📍</text></svg>">
 <meta name="description" content="Andrés's Istanbul picks around you: live map, swipeable cards, walking distances.">
 <link rel="preconnect" href="https://places.googleapis.com">
@@ -59,10 +59,13 @@ max-height:72vh;overflow:auto;padding:14px 16px}
 .panel h3{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
 .panel h3 button{border:0;background:var(--chip);border-radius:50%;width:30px;height:30px;cursor:pointer}
 .fl{font-size:12px;color:var(--mut);margin:10px 0 6px;text-transform:uppercase;letter-spacing:.04em}
-.fr{display:flex;flex-wrap:wrap;gap:6px}
-.fr button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;opacity:.5}
-.fr button.on{opacity:1;border-color:var(--c,var(--fg))}
-.reset{margin-top:12px;border:0;background:none;color:var(--acc);font:inherit;cursor:pointer;padding:0}
+.fr{display:flex;flex-wrap:wrap;gap:5px}
+.fr button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font:inherit;font-size:13px;line-height:1.3;cursor:pointer}
+.fr button.on{border-color:var(--c,var(--fg));background:color-mix(in srgb,var(--c,var(--fg)) 12%,#fff);font-weight:600}
+.fr button.all.on{background:var(--fg);border-color:var(--fg);color:#fff}
+.fh{display:flex;align-items:center;gap:10px}
+.panel h3 .reset{border:0;background:none;color:var(--acc);font:inherit;font-size:14px;cursor:pointer;padding:0;width:auto;height:auto;border-radius:0}
+.reset[hidden]{display:none}
 #lbody{list-style:none;margin:0;padding:0}
 #lbody button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;width:100%;padding:9px 0;border-bottom:1px solid var(--line)}
 .le{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2.5px solid var(--c);box-shadow:0 2px 6px rgba(0,0,0,.15);flex:none}
@@ -87,10 +90,9 @@ padding:9px 14px;border-radius:14px;font-size:13.5px;transition:.3s;pointer-even
 <section id="sheet" class="gc" aria-label="Places, nearest first"><div id="cards"></div></section>
 <button id="reopen" type="button">Show places</button>
 <section class="panel" id="filters" hidden aria-label="Filters">
-  <h3>Filters <button type="button" data-close aria-label="Close">✕</button></h3>
+  <h3>Filters <span class="fh"><button class="reset" type="button" data-reset hidden>Reset</button><button type="button" data-close aria-label="Close">✕</button></span></h3>
   <div id="fwhobox"><div class="fl">Recommended by</div><div class="fr" id="fwho"></div></div>
-  <div class="fl">Type</div><div class="fr" id="fcats"></div>
-  <button class="reset" type="button" data-reset>Reset filters</button>
+  <div class="fr" id="fcats"></div>
 </section>
 <section class="panel" id="list" hidden aria-label="List, nearest first">
   <h3>Nearest first <button type="button" data-close aria-label="Close">✕</button></h3>
@@ -103,6 +105,6 @@ new ResizeObserver(function(){document.documentElement.style.setProperty('--shee
 </script>
 <script src="places-key.js?v=7a3ff9e5"></script>
 <script src="cards.js?v=bc12f567"></script>
-<script src="near.js?v=7e71ac16"></script>
+<script src="near.js?v=9451c84a"></script>
 </body>
 </html>
