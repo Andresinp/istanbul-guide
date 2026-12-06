@@ -20,7 +20,7 @@
 .gc .tags .also{background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:#fff;font-size:11px;font-weight:500;padding:3px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.2);white-space:nowrap}
 .gc .tag{background:#fff;color:#222;font-size:11px;font-weight:600;padding:2px 8px;border-radius:12px;box-shadow:0 1px 4px #0003;border-left:4px solid var(--c)}
 .gc .x{position:absolute;top:6px;right:6px;z-index:2;width:26px;height:26px;font-size:12px!important;border-radius:50%;border:0;background:#fffe;font-size:14px;cursor:pointer;box-shadow:0 1px 4px #0003}
-.gc .body{padding:8px 12px 8px;overflow-y:auto;overscroll-behavior:contain}
+.gc .body{padding:8px 12px 8px;overflow-x:hidden;overflow-y:auto;overscroll-behavior-x:auto;overscroll-behavior-y:contain}
 .gc .row1{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .gc .row1 h2{margin:0;font:700 16px/1.2 Georgia;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-family:Georgia,"Times New Roman",serif}
 .gc .price{font-weight:700;color:var(--mut);white-space:nowrap}
