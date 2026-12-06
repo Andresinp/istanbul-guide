@@ -30,7 +30,7 @@
 
   // ------------------------------------------------------------------ map
   var map = new maplibregl.Map({
-    container: 'map', style: 'https://tiles.openfreemap.org/styles/positron', center: CENTRE, zoom: 14.2,
+    container: 'map', style: 'https://tiles.openfreemap.org/styles/positron', center: CENTRE, zoom: 12.8,
     attributionControl: { compact: true }, pitchWithRotate: false, dragRotate: false, touchPitch: false, cooperativeGestures: EMBED
   });
   if (EMBED) { var tl = $('.top a'); tl.href = 'near.html'; tl.target = '_top'; tl.setAttribute('aria-label', 'Open full screen'); tl.innerHTML = '⛶ Full screen <span class="n"><span id="count"></span></span>'; }
@@ -153,7 +153,7 @@
     if (first || recenter) {
       var keep = state.list[state.active] ? state.list[state.active].n : null;
       rebuild(null);                                    // nearest first
-      map.easeTo({ center: state.me, zoom: Math.max(map.getZoom(), 15), offset: [0, -sheetH() / 2 + 20], duration: 700 });
+      map.easeTo({ center: state.me, zoom: Math.max(map.getZoom(), 14), offset: [0, -sheetH() / 2 + 20], duration: 700 });
     } else updateDistances();
   }
   function geoErr(err) {
